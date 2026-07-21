@@ -1,4 +1,5 @@
 import { Hero } from "@/sections/Hero"
+import { NavBar } from "@/layout/NavBar";
 import { Experience } from "@/sections/Experiences";
 import { About } from "@/sections/About";
 import { Projects } from "@/sections/Project";
@@ -8,7 +9,7 @@ import { Contacts } from "@/sections/Contact";
 function App() {
   return (
     <div>
-      {/* <NavBar /> */}
+      <NavBar />
       <main>
         <Hero />
         <About />

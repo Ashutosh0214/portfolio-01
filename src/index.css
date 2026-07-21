@@ -1,36 +1,46 @@
 ﻿@import "tailwindcss";
 
-@theme{
+:root {
     --color-background: #0c1013;
-    --color-forground: #f0f2f5;
+    --color-foreground: #f0f2f5;
 
-    --color-card: #141alf;
-    --color-primary: #20b2a6;
-    --color-secondry-forground: #ffffff;
+    --color-card: #141a1f;
+    --color-primary: #84e6dd;
+    --color-secondry-foreground: #ffffff;
 
     --color-secondary: #1f2830;
-    --color-soceondry-forground: #20b2a6;
+    --color-soceondry-forgeround: #20b2a6;
 
     --color-muted: #252e37;
-    --color-muted-forground: #7a8491;
+    --color-muted-foreground: #7a8491;
 
     --color-border: #242b32;
 
     --radius: 0.75rem;
 
     --color-highlight: #f5a623;
-    --color-surface: #la2329;
+    --color-surface: #1a2329;
 }
 
-@layer base{
-    html{
+@layer base {
+    html {
         scroll-behavior: smooth;
     }
-    
-    body{
-        background-color: var( --color-background);
-        color: var(--color-forground);
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-foreground);
         font-family: "inter", sans-serif;
     }
 }
 
+@layer components {
+    .glass {
+    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+}
+}

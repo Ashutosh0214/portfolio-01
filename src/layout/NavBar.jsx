@@ -1,7 +1,36 @@
+import { Button } from "@/Components/Button";
+
+
+const navLinks = [
+    { href: "#About", label: "About" },
+    { href: "#Project", label: "Projects" },
+    { href: "#Experiences", label: "Experiences" },
+    { href: "#Testimonial", label: "Testimonials" },
+];
+
 export const NavBar = () => {
-    return <header>
-        <nav>
+    return <header className="fixed top-0 left-0 right-0 bg-transparent py-5">
+        < nav className="container mx-auto px-6 flex items-center justify-between">
+            <a href="#" className="text-xl font-bold tracking-tight text hover:text-primary">
+                PM<span className="text-primary">.</span>
+            </a>
             
+            {/* desktop Nav */}
+
+            <div className="flex items-center gap-1">
+                <div className="glass rounded-full px-2 py-2 flex items-center gap-5">
+                    {navLinks.map((link, index) => (
+                        <a href={link.href} key={index} className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full hover:bg-surface">{link.label}
+
+                        </a>
+                    ))}
+                </div>
+            </div>
+            {/* contact Button */}
+
+            <div>
+                <Button>contact me</Button>
+            </div>
         </nav>
     </header>
 }
