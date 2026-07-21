@@ -17,7 +17,7 @@ export const NavBar = () => {
             
             {/* desktop Nav */}
 
-            <div className="flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-1">
                 <div className="glass rounded-full px-2 py-2 flex items-center gap-5">
                     {navLinks.map((link, index) => (
                         <a href={link.href} key={index} className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground rounded-full hover:bg-surface">{link.label}
@@ -28,8 +28,8 @@ export const NavBar = () => {
             </div>
             {/* contact Button */}
 
-            <div>
-                <Button>contact me</Button>
+            <div className="hidden md:block">
+                <Button size="sm">contact me</Button>
             </div>
         </nav>
     </header>
