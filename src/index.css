@@ -12,7 +12,7 @@
     --color-soceondry-forgeround: #20b2a6;
 
     --color-muted: #252e37;
-    --color-muted-foreground: #7a8491;
+    --color-muted-foreground: #808c9c;
 
     --color-border: #242b32;
 
@@ -51,5 +51,21 @@
         backdrop-filter: blur(24px);
 
         border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+    }
+}
+
+@layer utilities{
+    
+    @keyframes fade-in {
+        from {
+
+        }
+        to{
+
+        }
+    }
+
+    .animate-fade-in {
+        animation: fade-in;
     }
 }
