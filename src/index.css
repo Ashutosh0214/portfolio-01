@@ -1,71 +1,82 @@
 ﻿@import "tailwindcss";
 
-:root {
+/* Define your design tokens using the @theme directive */
+@theme {
+    --color-primary: #84e6dd;
     --color-background: #0c1013;
     --color-foreground: #f0f2f5;
-
     --color-card: #141a1f;
-    --color-primary: #84e6dd;
-    --color-secondry-foreground: #ffffff;
-
     --color-secondary: #1f2830;
-    --color-soceondry-forgeround: #20b2a6;
-
     --color-muted: #252e37;
     --color-muted-foreground: #808c9c;
-
     --color-border: #242b32;
-
-    --radius: 0.75rem;
-
     --color-highlight: #f5a623;
     --color-surface: #20313c;
+    --radius: 0.75rem;
 }
 
-@layer base {
-    html {
-        scroll-behavior: smooth;
-    }
-
-    body {
-        background-color: var(--color-background);
-        color: var(--color-foreground);
-        font-family: "inter", sans-serif;
-    }
+/* Custom CSS Classes (written directly, no @layer wrapper needed) */
+.glass {
+    background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
 }
 
-@layer components {
-    .glass {
-        background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
-
-        -webkit-backdrop-filter: blur(16px);
-        backdrop-filter: blur(16px);
-
-        border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
-    }
-
-     .glass-strong {
-        background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
-
-        -webkit-backdrop-filter: blur(24px);
-        backdrop-filter: blur(24px);
-
-        border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-    }
+.glow-text {
+    text-shadow: 0 0 30px color-mix(in srgb, var(--color-primary) 50%, transparent);
 }
 
-@layer utilities{
-    
+@layer utilities {
+
     @keyframes fade-in {
         from {
+            opacity: 0;
+            transform: translateY(20px);
+            filter: blur(10px);
 
         }
-        to{
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0px);
 
         }
     }
 
-    .animate-fade-in {
-        animation: fade-in;
+    @keyframes slowDrift {
+
+        0%,
+        100% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(15px, -20px);
+        }
     }
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.5s ease-out both;
+}
+
+.animate-pulse-dot {
+    animation: pulse-dot 1.2s ease-in-out infinite;
+    will-change: transform, opacity;
 }
