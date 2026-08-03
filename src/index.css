@@ -1,18 +1,28 @@
 ﻿@import "tailwindcss";
 
-/* Define your design tokens using the @theme directive */
-@theme {
-    --color-primary: #84e6dd;
-    --color-background: #0c1013;
-    --color-foreground: #f0f2f5;
-    --color-card: #141a1f;
-    --color-secondary: #1f2830;
-    --color-muted: #252e37;
-    --color-muted-foreground: #808c9c;
-    --color-border: #242b32;
-    --color-highlight: #f5a623;
-    --color-surface: #20313c;
+html {
+  scroll-behavior: smooth;
+}
+
+/* Define your design tokens using the root custom-properties block */
+:root {
+    --color-background: #0b0f19;        /* Deep Midnight */
+    --color-foreground: #f8fafc;        /* Off-White */
+    --color-card: #131b2e;              /* Deep Indigo Card */
+    --color-primary: #6366f1;           /* Electric Indigo */
+    --color-secondary: #3b82f6;         /* Bright Blue */
+    --color-muted: #1e293b;             /* Dark Gray Surface */
+    --color-muted-foreground: #94a3b8;  /* Muted Text */
+    --color-border: #1e293b;            /* Border */
+    /* Additional tokens used across components */
+    --color-surface: #0f1724;           /* Surface cards / panels */
+    --color-highlight: #26c4b8;         /* Accent / highlight */
+    --color-secondary-foreground: #e6eefc; /* Lighter accent text */
     --radius: 0.75rem;
+}
+
+.glow-text {
+  text-shadow: 0 0 25px rgba(99, 102, 241, 0.45);
 }
 
 @layer base {
@@ -38,14 +48,10 @@
 /* Custom CSS Classes (written directly, no @layer wrapper needed) */
 @layer components {
     .glass {
-        background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
-    }
-
-    .glow-text {
-        text-shadow: 0 0 30px color-mix(in srgb, var(--color-primary) 50%, transparent);
+        background-color: rgba(19, 27, 46, 0.55);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(30, 41, 59, 0.28);
     }
 }
 

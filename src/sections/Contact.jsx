@@ -14,14 +14,14 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "pedro@example.com",
-    href: "mailto:pedro@example.com",
+    value: "ashutoshkumar21112004@gmail.com",
+    href: "mailto:ashutoshkumar21112004@gmail.com.com",
   },
   {
     icon: Phone,
     label: "Phone",
     value: "+91 9508856604",
-    href: "tel: 95088566-3",
+    href: "tel: 9508856603",
   },
   {
     icon: MapPin,
