@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Button } from "@/components/Button";
-import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
+import { Button } from "@/Components/Button";
+import { AnimatedBorderButton } from "@/Components/AnimatedBorderButton";
 import { ArrowRight, Download, ChevronDown } from "lucide-react";
 
 const skills = [

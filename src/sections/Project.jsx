@@ -1,5 +1,5 @@
 import { ArrowUpRight, GitBranch } from "lucide-react";
-import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+import { AnimatedBorderButton } from "@/Components/AnimatedBorderButton";
 const projects = [
   {
     title: "Fintech Dashboard",

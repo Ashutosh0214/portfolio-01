@@ -1,4 +1,4 @@
-import { Button } from "@/components/Button";
+import { Button } from "@/Components/Button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 const navLinks = [
@@ -17,7 +17,7 @@ export const NavBar = () => {
         <header className="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/60 bg-background/80 backdrop-blur-md py-5">
             <nav className="container mx-auto px-6 flex items-center justify-between">
                 <a href="#" className="text-xl font-bold tracking-tight text-foreground hover:text-primary">
-                    PM<span className="text-primary">.</span>
+                    Ashutosh Kumar<span className="text-primary"></span>
                 </a>
 
             {/* desktop Nav */}
