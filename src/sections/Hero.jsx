@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/Components/Button";
 import { AnimatedBorderButton } from "@/Components/AnimatedBorderButton";
+import SplitText from "@/Components/SplitText";
 import { ArrowRight, Download, ChevronDown } from "lucide-react";
 
 const skills = [
@@ -101,7 +102,7 @@ export const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-8 lg:-ml-15">
-            <div className="animate-fade-in">
+            <div className="animate-fade-in" style={{ animationDelay: "0ms" }}>
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-800 text-sm text-cyan-400 shadow-sm">
                 <span className="inline-block w-2 h-2 bg-cyan-400 rounded-full animate-pulse" />
                 Computer Science Student • Web Developer
@@ -110,24 +111,66 @@ export const Hero = () => {
 
             {/* Headline & Paragraph */}
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight animate-fade-in">
-                Crafting <span className="text-primary glow-text">Digital</span>
-                <br />
-                Experience with
-                <br />
-                <span className="font-serif italic font-normal text-white">
-                  precision.
-                </span>
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tight space-y-1">
+                <SplitText
+                  text="Crafting Digital"
+                  className="block"
+                  highlightWords={["Digital"]}
+                  startDelay={0.3}
+                  delay={35}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                />
+                <SplitText
+                  text="Experience with"
+                  className="block"
+                  startDelay={1.5}
+                  delay={35}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                />
+                <SplitText
+                  text="precision."
+                  className="block font-serif italic font-normal text-white"
+                  startDelay={2.65}
+                  delay={35}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="chars"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                />
               </h1>
-              <p className="text-base text-muted-foreground max-w-lg animate-fade-in">
-                Hi, I'm Ashutosh Kumar — a software engineer specializing in
-                React, Next.js, and TypeScript. I build scalable, performant
-                web applications that users love.
-              </p>
+              <div className="text-base text-muted-foreground max-w-lg pt-2">
+                <SplitText
+                  text="Hi, I'm Ashutosh Kumar — a software engineer specializing in React, Next.js, and TypeScript. I build scalable, performant web applications that users love."
+                  className="text-base text-muted-foreground max-w-lg"
+                  startDelay={3.65}
+                  delay={25}
+                  duration={0.8}
+                  ease="power3.out"
+                  splitType="words"
+                  from={{ opacity: 0, y: 20 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                />
+              </div>
             </div>
 
             {/* Call to Actions */}
-            <div className="flex flex-wrap gap-5 animate-fade-in">
+            <div
+              className="flex flex-wrap gap-5 animate-fade-in"
+              style={{ animationDelay: "4500ms" }}
+            >
               <Button size="lg">
                 Contact Me <ArrowRight className="w-5 h-5 ml-1" />
               </Button>
@@ -146,7 +189,10 @@ export const Hero = () => {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4 animate-fade-in">
+            <div
+              className="flex items-center gap-4 animate-fade-in"
+              style={{ animationDelay: "5000ms" }}
+            >
               <span className="text-sm font-medium text-muted-foreground">
                 Follow:
               </span>
@@ -178,7 +224,7 @@ export const Hero = () => {
               <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/30 via-transparent to-primary/10 blur-2xl animate-pulse" />
               <div className="relative glass rounded-3xl p-2 glow-border">
                 <img
-                  src="/profile-photo.jpg"
+                  src="/my_pic.png"
                   alt="Ashutosh Kumar"
                   className="w-full aspect-[4/5] object-cover rounded-3xl"
                 />

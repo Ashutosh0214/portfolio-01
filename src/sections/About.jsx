@@ -1,4 +1,5 @@
 import { Code2, Lightbulb, Rocket, Users } from "lucide-react";
+import ScrollReveal from "@/Components/ScrollReveal";
 
 const highlights = [
   {
@@ -33,66 +34,72 @@ export const About = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Column */}
           <div className="space-y-8">
-            <div className="animate-fade-in">
+            <ScrollReveal delay={0.1}>
               <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase">
                 About Me
               </span>
-            </div>
+            </ScrollReveal>
 
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
-              Building the future,
-              <span className="font-serif italic font-normal text-white">
-                {" "}
-                one component at a time.
-              </span>
-            </h2>
+            <ScrollReveal delay={0.2}>
+              <h2 className="text-4xl md:text-5xl font-bold leading-tight text-secondary-foreground">
+                Building the future,
+                <span className="font-serif italic font-normal text-white">
+                  {" "}
+                  one component at a time.
+                </span>
+              </h2>
+            </ScrollReveal>
 
-            <div className="space-y-4 text-muted-foreground animate-fade-in animation-delay-200">
-              <p>
-                I'm a passionate software engineer with over 5 years of
-                experience crafting digital products that make a difference. My
-                journey started with a curiosity for how things work on the web,
-                and it has evolved into a deep expertise in modern frontend
-                technologies.
-              </p>
-              <p>
-                I specialize in React, Next.js, and TypeScript, building
-                everything from sleek landing pages to complex enterprise
-                applications. My approach combines technical excellence with a
-                keen eye for design and user experience.
-              </p>
-              <p>
-                When I'm not coding, you'll find me exploring new technologies,
-                contributing to open-source projects, or sharing knowledge with
-                the developer community.
-              </p>
-            </div>
-
-            <div className="glass rounded-2xl p-6 glow-border animate-fade-in animation-delay-300">
-              <p className="text-lg font-medium italic text-foreground">
-                "My mission is to create digital experiences that are not just
-                functional, but truly delightful — products that users love to
-                use and developers love to maintain."
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column - Hilights */}
-          <div className="grid sm:grid-cols-2 gap-6">
-            {highlights.map((item, idx) => (
-              <div
-                key={idx}
-                className="glass p-6 rounded-2xl animate-fade-in"
-                style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20">
-                  <item.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {item.description}
+            <ScrollReveal delay={0.3}>
+              <div className="space-y-4 text-muted-foreground">
+                <p>
+                  I'm a Computer Science student with a passion for building clean,
+                  responsive, and user-friendly web applications. I enjoy turning
+                  ideas into real-world projects while constantly improving my
+                  skills in modern web technologies.
+                </p>
+                <p>
+                  Currently, I'm focused on React, Next.js, TypeScript, and
+                  full-stack development, exploring how thoughtful design and
+                  efficient code come together to create meaningful digital
+                  experiences. Every project I build is an opportunity to learn
+                  something new and push my limits as a developer.
+                </p>
+                <p>
+                  Beyond coding, I'm always exploring emerging technologies,
+                  solving programming challenges, and continuously learning to become
+                  a better software engineer. I believe that consistency, curiosity,
+                  and a willingness to learn are the foundation of great
+                  development.
                 </p>
               </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.4}>
+              <div className="glass rounded-2xl p-6 glow-border">
+                <p className="text-lg font-medium italic text-foreground">
+                  "My mission is to create digital experiences that are not just
+                  functional, but truly delightful — products that users love to
+                  use and developers love to maintain."
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Right Column - Highlights */}
+          <div className="grid sm:grid-cols-2 gap-6">
+            {highlights.map((item, idx) => (
+              <ScrollReveal key={idx} delay={0.1 * (idx + 1)}>
+                <div className="glass p-6 rounded-2xl h-full">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20 transition-colors">
+                    <item.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
