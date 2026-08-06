@@ -112,11 +112,11 @@ export const Contacts = () => {
           </p>
         </ScrollReveal>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          <ScrollReveal delay={0.2}>
-            <div className="glass p-8 rounded-3xl border border-primary/30 h-full">
-              <form className="space-y-6" onSubmit={handleSubmit}>
-                <div>
+        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto w-full">
+          <ScrollReveal delay={0.2} className="w-full">
+            <div className="glass p-5 md:p-8 rounded-3xl border border-primary/30 h-full w-full box-border overflow-hidden">
+              <form className="space-y-5 md:space-y-6 w-full box-border" onSubmit={handleSubmit}>
+                <div className="w-full box-border">
                   <label
                     htmlFor="name"
                     className="block text-sm font-medium mb-2"
@@ -132,11 +132,11 @@ export const Contacts = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    className="w-full box-border px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                   />
                 </div>
 
-                <div>
+                <div className="w-full box-border">
                   <label
                     htmlFor="email"
                     className="block text-sm font-medium mb-2"
@@ -152,11 +152,11 @@ export const Contacts = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+                    className="w-full box-border px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                   />
                 </div>
 
-                <div>
+                <div className="w-full box-border">
                   <label
                     htmlFor="message"
                     className="block text-sm font-medium mb-2"
@@ -171,7 +171,7 @@ export const Contacts = () => {
                       setFormData({ ...formData, message: e.target.value })
                     }
                     placeholder="Your message..."
-                    className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
+                    className="w-full box-border px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
                   />
                 </div>
 
