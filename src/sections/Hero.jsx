@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/Components/Button";
 import { AnimatedBorderButton } from "@/Components/AnimatedBorderButton";
+import scrollToHash from "@/utils/scrollTo";
 import SplitText from "@/Components/SplitText";
 import { ArrowRight, Download, ChevronDown } from "lucide-react";
 
@@ -171,7 +172,7 @@ export const Hero = () => {
               className="flex flex-wrap gap-5 animate-fade-in"
               style={{ animationDelay: "4500ms" }}
             >
-              <Button size="lg">
+              <Button size="lg" href="#contact" onClick={(e) => { e.preventDefault(); scrollToHash("#contact"); }}>
                 Contact Me <ArrowRight className="w-5 h-5 ml-1" />
               </Button>
 

@@ -2,6 +2,7 @@ import { Button } from "@/Components/Button";
 import Dock from "@/Components/Dock";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import scrollToHash from "@/utils/scrollTo";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -18,10 +19,7 @@ export const NavBar = () => {
     if (href === "#") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      const target = document.querySelector(href);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
+      scrollToHash(href);
     }
   };
 
