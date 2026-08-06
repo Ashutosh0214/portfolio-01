@@ -3,7 +3,7 @@ import ScrollReveal from "@/Components/ScrollReveal";
 
 const testimonials = [
   {
-    name: "Vikram Sharma",
+    name: "shikhar Tripathi",
     role: "Senior Full Stack Engineer",
     company: "Tech Solutions Inc.",
     content:
@@ -12,7 +12,7 @@ const testimonials = [
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
   },
   {
-    name: "Priya Patel",
+    name: "Harsh Mukharjee",
     role: "Product Manager",
     company: "Innovate Labs",
     content:
@@ -21,7 +21,7 @@ const testimonials = [
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
   },
   {
-    name: "Rohan Gupta",
+    name: "vickey pandey",
     role: "UI/UX Lead",
     company: "Creative Studio",
     content:
