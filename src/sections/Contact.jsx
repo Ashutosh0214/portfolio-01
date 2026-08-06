@@ -60,16 +60,15 @@ export const Contacts = () => {
         );
       }
 
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
-        publicKey
-      );
+      emailjs.init(publicKey);
+
+      await emailjs.send(serviceId, templateId, {
+        from_name: formData.name,
+        reply_to: formData.email,
+        message: formData.message,
+        name: formData.name,
+        email: formData.email,
+      });
 
       setSubmitStatus({
         type: "success",
