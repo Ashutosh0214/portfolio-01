@@ -113,9 +113,9 @@ export const Contacts = () => {
         </ScrollReveal>
 
         <div className="grid lg:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto w-full">
-          <ScrollReveal delay={0.2} className="w-full">
-            <div className="glass p-5 md:p-8 rounded-3xl border border-primary/30 h-full w-full box-border overflow-hidden">
-              <form className="space-y-5 md:space-y-6 w-full box-border" onSubmit={handleSubmit}>
+          <ScrollReveal delay={0.2}>
+            <div className="glass p-6 md:p-8 rounded-3xl border border-primary/30 h-full">
+              <form className="space-y-6 w-full max-w-full" onSubmit={handleSubmit}>
                 <div className="w-full box-border">
                   <label
                     htmlFor="name"
@@ -176,7 +176,7 @@ export const Contacts = () => {
                 </div>
 
                 <Button
-                  className="w-full"
+                  className="w-full rounded-xl md:rounded-full"
                   type="submit"
                   size="lg"
                   disabled={isLoading}
