@@ -198,8 +198,8 @@ export const Hero = () => {
                 Follow:
               </span>
               {[
-                { icon: GitHub, href: "https://github.com", label: "GitHub" },
-                { icon: LinkedIn, href: "https://linkedin.com", label: "LinkedIn" },
+                { icon: GitHub, href: "https://github.com/Ashutosh0214", label: "GitHub" },
+                { icon: LinkedIn, href: "https://www.linkedin.com/in/ashutosh-kumar-3a72022b4", label: "LinkedIn" },
                 { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
               ].map((social, idx) => {
                 const IconComponent = social.icon;

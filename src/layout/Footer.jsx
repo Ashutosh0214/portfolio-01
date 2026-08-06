@@ -20,8 +20,8 @@ const TwitterIcon = (props) => (
 );
 
 const socialLinks = [
-  { icon: GitHubIcon, href: "https://github.com", label: "GitHub" },
-  { icon: LinkedInIcon, href: "https://linkedin.com", label: "LinkedIn" },
+  { icon: GitHubIcon, href: "https://github.com/Ashutosh0214", label: "GitHub" },
+  { icon: LinkedInIcon, href: "https://www.linkedin.com/in/ashutosh-kumar-3a72022b4", label: "LinkedIn" },
   { icon: TwitterIcon, href: "https://twitter.com", label: "Twitter" },
   { icon: Mail, href: "mailto:ashutoshkumar21112004@gmail.com", label: "Email" },
 ];
