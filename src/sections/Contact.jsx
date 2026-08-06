@@ -212,26 +212,28 @@ export const Contacts = () => {
           </ScrollReveal>
 
           {/* Contact Info */}
-          <ScrollReveal delay={0.3} className="space-y-6">
-            <div className="glass rounded-3xl p-8">
+          <ScrollReveal delay={0.3} className="space-y-6 w-full">
+            <div className="glass rounded-3xl p-5 sm:p-8 overflow-hidden w-full box-border">
               <h3 className="text-xl font-semibold mb-6">
                 Contact Information
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-4 w-full">
                 {contactInfo.map((item, i) => (
                   <a
                     key={i}
                     href={item.href}
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
+                    className="flex items-center gap-3.5 sm:gap-4 p-3.5 sm:p-4 rounded-xl hover:bg-surface transition-colors group w-full min-w-0 box-border"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex-shrink-0 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <item.icon className="w-5 h-5 text-primary" />
                     </div>
-                    <div>
-                      <div className="text-sm text-muted-foreground">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs sm:text-sm text-muted-foreground">
                         {item.label}
                       </div>
-                      <div className="font-medium">{item.value}</div>
+                      <div className="font-medium text-sm sm:text-base break-all text-foreground">
+                        {item.value}
+                      </div>
                     </div>
                   </a>
                 ))}
@@ -239,12 +241,12 @@ export const Contacts = () => {
             </div>
 
             {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
+            <div className="glass rounded-3xl p-5 sm:p-8 border border-primary/30 w-full overflow-hidden box-border">
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                 <span className="font-medium">Currently Available</span>
               </div>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 I'm currently open to new opportunities and exciting projects.
                 Whether you need a full-time engineer or a freelance consultant,
                 let's talk!
