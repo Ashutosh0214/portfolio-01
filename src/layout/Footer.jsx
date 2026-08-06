@@ -19,14 +19,6 @@ const TwitterIcon = (props) => (
   </svg>
 );
 
-const quickLinks = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experiences" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#contact", label: "Contact" },
-];
-
 const socialLinks = [
   { icon: GitHubIcon, href: "https://github.com", label: "GitHub" },
   { icon: LinkedInIcon, href: "https://linkedin.com", label: "LinkedIn" },
@@ -39,39 +31,31 @@ export const Footer = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleLinkClick = (href) => {
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <footer className="relative border-t border-slate-800/80 bg-background/95 pt-16 pb-24 overflow-hidden">
+    <footer className="relative border-t border-slate-800/80 bg-background/95 pt-5 pb-6 overflow-hidden">
       {/* Background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-24 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         <ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/60">
-            {/* Column 1 - Brand info */}
-            <div className="md:col-span-2 space-y-4">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-slate-800/60">
+            {/* Left - Brand & Socials */}
+            <div className="space-y-1.5">
               <a
                 href="#"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToTop();
                 }}
-                className="text-2xl font-bold tracking-tight text-foreground hover:text-primary transition-colors inline-block"
+                className="text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors inline-block"
               >
                 Ashutosh Kumar<span className="text-primary">.</span>
               </a>
-              <p className="text-muted-foreground text-sm max-w-md leading-relaxed">
-                Computer Science student & web developer dedicated to building clean,
-                responsive, and user-friendly web applications.
+              <p className="text-muted-foreground text-xs max-w-md leading-relaxed">
+                Computer Science student & web developer building clean, responsive applications.
               </p>
               {/* Social badges */}
-              <div className="flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-2 pt-1">
                 {socialLinks.map((item, idx) => {
                   const Icon = item.icon;
                   return (
@@ -81,73 +65,45 @@ export const Footer = () => {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={item.label}
-                      className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-primary/50 hover:bg-slate-800 text-slate-300 hover:text-primary transition-all duration-300 flex items-center justify-center"
+                      className="p-1.5 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-primary/50 hover:bg-slate-800 text-slate-300 hover:text-primary transition-all duration-300 flex items-center justify-center"
                     >
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-3.5 h-3.5" />
                     </a>
                   );
                 })}
               </div>
             </div>
 
-            {/* Column 2 - Navigation Links */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">
-                Navigation
-              </h3>
-              <ul className="space-y-2.5 text-sm">
-                {quickLinks.map((link, idx) => (
-                  <li key={idx}>
-                    <a
-                      href={link.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleLinkClick(link.href);
-                      }}
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Column 3 - Contact & Availability */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">
-                Status
-              </h3>
-              <div className="glass p-4 rounded-2xl border border-primary/20 space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-xs font-semibold text-foreground">
-                    Available for Work
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground leading-normal">
-                  Open for internship, freelance, and developer opportunities.
-                </p>
+            {/* Right - Status card */}
+            <div className="glass px-3.5 py-2.5 rounded-xl border border-primary/20 flex items-center gap-3">
+              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse flex-shrink-0" />
+              <div>
+                <span className="text-xs font-semibold text-foreground block">
+                  Available for Work
+                </span>
+                <span className="text-[11px] text-muted-foreground block">
+                  Open for internship & dev projects.
+                </span>
               </div>
             </div>
           </div>
         </ScrollReveal>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-1">
+        <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-1 text-[11px]">
             <span>© {new Date().getFullYear()} Ashutosh Kumar. Crafted with</span>
-            <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline-block mx-0.5" />
+            <Heart className="w-3 h-3 text-red-500 fill-red-500 inline-block mx-0.5" />
             <span>& React.</span>
           </div>
 
           {/* Back to top button */}
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 px-4 py-2 rounded-full glass border border-slate-800 text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300 group cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full glass border border-slate-800 text-[11px] text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300 group cursor-pointer"
           >
             <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUp className="w-3 h-3 group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </div>
       </div>
