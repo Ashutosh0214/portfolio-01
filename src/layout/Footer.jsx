@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, Heart } from "lucide-react";
+import { ArrowUp, Mail, } from "lucide-react";
 import ScrollReveal from "@/Components/ScrollReveal";
 
 const GitHubIcon = (props) => (
@@ -93,7 +93,7 @@ export const Footer = () => {
         <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1 text-[11px]">
             <span>© {new Date().getFullYear()} Ashutosh Kumar. Crafted with</span>
-            <Heart className="w-3 h-3 text-red-500 fill-red-500 inline-block mx-0.5" />
+            {/* <Heart className="w-3 h-3 text-red-500 fill-red-500 inline-block mx-0.5" /> */}
             <span>& React.</span>
           </div>
 
