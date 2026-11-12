@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/Components/Button";
 import { AnimatedBorderButton } from "@/Components/AnimatedBorderButton";
 import scrollToHash from "@/utils/scrollTo";
 import SplitText from "@/Components/SplitText";
-import { ArrowRight, Download, ChevronDown } from "lucide-react";
+import { ArrowRight, Download, ChevronDown, X } from "lucide-react";
+
+const resumeUrl = "/Ashutosh_Resume%20(7).pdf";
 
 const skills = [
   "React",
@@ -67,6 +69,19 @@ const createFloatingDots = () => {
 
 export const Hero = () => {
   const [floatingDots] = useState(createFloatingDots);
+  const [isResumePreviewOpen, setIsResumePreviewOpen] = useState(false);
+  const resumeDialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = resumeDialogRef.current;
+    if (!dialog) return;
+
+    if (isResumePreviewOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!isResumePreviewOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isResumePreviewOpen]);
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-background">
@@ -176,17 +191,12 @@ export const Hero = () => {
                 Contact Me <ArrowRight className="w-5 h-5 ml-1" />
               </Button>
 
-              <a
-                href="/Ashutosh_Resume (final).pdf"
-                download="Ashutosh-Kumar-Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+              <AnimatedBorderButton
+                onClick={() => setIsResumePreviewOpen(true)}
               >
-                <AnimatedBorderButton>
-                  <Download className="w-5 h-5 mr-2 inline-block" />
-                  Download CV
-                </AnimatedBorderButton>
-              </a>
+                <Download className="w-5 h-5 mr-2 inline-block" />
+                Download CV
+              </AnimatedBorderButton>
             </div>
 
             {/* Social Links */}
@@ -279,6 +289,49 @@ export const Hero = () => {
           <ChevronDown className="w-6 h-6 animate-bounce" />
         </a>
       </div>
+
+      <dialog
+        ref={resumeDialogRef}
+        aria-labelledby="resume-preview-title"
+        onClose={() => setIsResumePreviewOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            setIsResumePreviewOpen(false);
+          }
+        }}
+        className="h-[85vh] max-h-[52rem] w-11/12 max-w-4xl rounded-2xl border border-slate-700 bg-slate-950 p-0 text-white shadow-2xl backdrop:bg-black/70"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between border-b border-slate-700 px-5 py-3">
+            <h2 id="resume-preview-title" className="text-lg font-semibold">
+              CV Preview
+            </h2>
+            <button
+              type="button"
+              onClick={() => setIsResumePreviewOpen(false)}
+              aria-label="Close CV preview"
+              className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-slate-800 hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+          <iframe
+            title="CV preview"
+            src={resumeUrl}
+            className="min-h-0 flex-1 bg-white"
+          />
+          <div className="flex justify-end border-t border-slate-700 p-4">
+            <a
+              href={resumeUrl}
+              download="Ashutosh-Kumar-Resume.pdf"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 };
