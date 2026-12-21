@@ -1,16 +1,80 @@
-# React + Vite
+# Portfolio 01
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive developer portfolio built with React and Vite. The site presents an introduction, about section, featured projects, experience, testimonials, and a contact form with EmailJS integration.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Responsive single-page portfolio layout
+- Animated navigation, sections, buttons, and scroll reveals
+- Hero, About, Projects, Experience, Testimonials, and Contact sections
+- Contact form powered by EmailJS
+- Resume and profile assets served from `public/`
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19, Vite, and Tailwind CSS 4
+- Framer Motion and GSAP
+- Lucide React icons
+- EmailJS Browser SDK
+- ESLint
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### Installation
+
+```bash
+git clone <repository-url>
+cd Portfolio_01
+npm install
+```
+
+### Environment variables
+
+Create `.env.local` in the project root with your EmailJS credentials:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+Do not commit `.env.local` or private credentials to version control.
+
+## Available scripts
+
+```bash
+npm run dev       # Start the local development server
+npm run build     # Create a production build in dist/
+npm run preview   # Preview the production build locally
+npm run lint      # Run ESLint
+```
+
+## Project structure
+
+```text
+public/              Static images, icons, and resume files
+src/Components/      Reusable UI components
+src/layout/          Navigation and footer
+src/sections/        Portfolio page sections
+src/App.jsx          Main page composition
+src/index.css        Global styles
+vite.config.js       Vite and path alias configuration
+```
+
+The `@` import alias points to `src`.
+
+## Customization
+
+- Edit the project list in `src/sections/Project.jsx`.
+- Update personal details and links in the components under `src/`.
+- Replace images and resume files in `public/`.
+- Configure EmailJS credentials in `.env.local` before testing the contact form.
+
+## Deployment
+
+Run `npm run build` and deploy the generated `dist/` directory to any static hosting provider. Add the three `VITE_EMAILJS_*` variables to the provider's environment settings for the production contact form.
